@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Syndicate League</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #ffffff;
+  background:
+    linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.92)),
+    url('https://images.unsplash.com/photo-1589519160732-576f165f2f33?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* HEADER */
+header {
+  background: rgba(0,0,0,0.85);
+  padding: 25px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #222;
+}
+
+header h1 {
+  color: #d4af37;
+  font-size: 26px;
+  letter-spacing: 3px;
+}
+
+nav a {
+  color: #bbb;
+  text-decoration: none;
+  margin-left: 30px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #d4af37;
+}
+
+/* HERO */
+.hero {
+  padding: 140px 60px;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 56px;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+.hero p {
+  font-size: 20px;
+  color: #ccc;
+  max-width: 900px;
+  margin: auto;
+}
+
+/* GOLD DIVIDER */
+.divider {
+  width: 120px;
+  height: 3px;
+  background: #d4af37;
+  margin: 40px auto;
+}
+
+/* SECTION */
+.section {
+  padding: 100px 80px;
+  background: rgba(0,0,0,0.75);
+}
+
+.section h3 {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 30px;
+  color: #d4af37;
+  letter-spacing: 2px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 60px;
+  margin-top: 60px;
+}
+
+/* CARD */
+.card {
+  background: #111;
+  padding: 50px 35px;
+  border-radius: 18px;
+  text-align: center;
+  border: 1px solid #222;
+  transition: 0.4s ease;
+  position: relative;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: #d4af37;
+  opacity: 0.3;
+}
+
+.card:hover {
+  transform: translateY(-12px);
+  border-color: #d4af37;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+}
+
+/* NAME */
+.card h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+/* ROLE BADGE */
+.role {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid #d4af37;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #d4af37;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+
+.card p {
+  color: #aaa;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.contact {
+  margin-top: 15px;
+  font-weight: 500;
+  color: #d4af37;
+}
+
+/* FOOTER */
+footer {
+  background: rgba(0,0,0,0.85);
+  padding: 60px;
+  text-align: center;
+  border-top: 1px solid #222;
+  color: #777;
+  margin-top: 120px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px){
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .hero h2 {
+    font-size: 38px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>THE SYNDICATE LEAGUE</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Consulting</a>
+    <a href="#">Strategy</a>
+    <a href="#">Leadership</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Elite Strategy. Sovereign Influence.</h2>
+  <p>
+    A global advisory collective shaping enterprise dominance,
+    geopolitical influence, and executive intelligence frameworks
+    across international markets.
+  </p>
+  <div class="divider"></div>
+</section>
+
+<section class="section">
+  <h3>Executive Leadership Council</h3>
+  <div class="divider"></div>
+
+  <div class="grid">
+
+    <div class="card">
+      <h2>Sahil Sonar</h2>
+      <div class="role">Founder & Chief International Strategy Consultant</div>
+      <p>Global Leadership Architect</p>
+      <p>International Relations Specialist</p>
+      <div class="contact">+91 98765 43210</div>
+    </div>
+
+    <div class="card">
+      <h2>Isha Malhotra</h2>
+      <div class="role">Director – Strategic Policy Advisory</div>
+      <p>Economic Intelligence Consultant</p>
+      <p>South Asia Market Specialist</p>
+      <div class="contact">+91 91234 56789</div>
+    </div>
+
+    <div class="card">
+      <h2>Victoria Arnault</h2>
+      <div class="role">Chief Global Expansion Officer</div>
+      <p>International Market Penetration Expert</p>
+      <p>EU & North America Strategy Lead</p>
+      <div class="contact">+44 7700 900123</div>
+    </div>
+
+    <div class="card">
+      <h2>George Windsor</h2>
+      <div class="role">Director – Corporate Influence & Governance</div>
+      <p>Board-Level Advisory Specialist</p>
+      <p>Enterprise Risk Strategist</p>
+      <div class="contact">+1 (202) 555-0176</div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © 2026 The Syndicate League | Strategic Intelligence & Global Advisory
+</footer>
+
+</body>
+</html>

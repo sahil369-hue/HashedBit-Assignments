@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>JS DOM Assignment - All Tasks</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 40px;
+}
+
+.section {
+  border: 1px solid #ccc;
+  padding: 20px;
+  margin-bottom: 40px;
+}
+
+.dark {
+  background-color: #111;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<h1>JS DOM Assignment - Combined</h1>
+
+<!-- ================= DARK THEME ================= -->
+<div class="section">
+  <h2>1) Dark Theme</h2>
+  <button onclick="toggleTheme()">Toggle Dark Mode</button>
+</div>
+
+
+<!-- ================= DIV CREATION ================= -->
+<div class="section">
+  <h2>2) Dynamic Div Creation</h2>
+  <button onclick="createDiv(200,100,'Global Leadership')">Create Div</button>
+  <div id="container"></div>
+</div>
+
+
+<!-- ================= HIDE SHOW ================= -->
+<div class="section">
+  <h2>3) Hide / Show Paragraph</h2>
+  <p id="para">This paragraph can be hidden or shown.</p>
+  <button onclick="toggleVisibility()">Toggle Paragraph</button>
+</div>
+
+
+<!-- ================= DYNAMIC CSS ================= -->
+<div class="section">
+  <h2>4) Dynamic CSS</h2>
+
+  <div id="text-container">
+    This is some example text
+  </div>
+
+  <br>
+
+  <input type="text" id="colorbox" placeholder="Enter color">
+  <button id="colorchange">Change Colour</button>
+
+  <br><br>
+
+  <input type="range" id="fontsize" min="10" max="100" value="55">
+
+  <br><br>
+
+  <button id="italic">Italic</button>
+  <button id="underline">Underline</button>
+  <button id="bold">Bold</button>
+
+  <br><br>
+
+  <select id="list">
+    <option value="serif">Serif</option>
+    <option value="sans-serif">Sans-Serif</option>
+    <option value="monospace">Monospace</option>
+    <option value="cursive">Cursive</option>
+    <option value="fantasy">Fantasy</option>
+  </select>
+
+  <br><br>
+
+  <button id="getstyle">Get CSS</button>
+
+  <p id="css-props"></p>
+</div>
+
+
+<script>
+
+/* DARK THEME */
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+}
+
+
+/* DIV CREATION */
+function createDiv(width, height, text) {
+  const div = document.createElement("div");
+  div.style.width = width + "px";
+  div.style.height = height + "px";
+  div.style.background = "lightblue";
+  div.style.margin = "10px";
+  div.style.textAlign = "center";
+  div.textContent = text;
+
+  document.getElementById("container").appendChild(div);
+}
+
+
+/* HIDE SHOW */
+function toggleVisibility() {
+  const p = document.getElementById("para");
+
+  if (p.style.display === "none") {
+    p.style.display = "block";
+  } else {
+    p.style.display = "none";
+  }
+}
+
+
+/* DYNAMIC CSS */
+const text = document.getElementById("text-container");
+
+document.getElementById("colorchange").onclick = function() {
+  text.style.color = document.getElementById("colorbox").value;
+};
+
+document.getElementById("fontsize").oninput = function() {
+  text.style.fontSize = this.value + "px";
+};
+
+document.getElementById("italic").onclick = function() {
+  text.style.fontStyle =
+    text.style.fontStyle === "italic" ? "normal" : "italic";
+};
+
+document.getElementById("underline").onclick = function() {
+  text.style.textDecoration =
+    text.style.textDecoration === "underline" ? "none" : "underline";
+};
+
+document.getElementById("bold").onclick = function() {
+  text.style.fontWeight =
+    text.style.fontWeight === "bold" ? "normal" : "bold";
+};
+
+document.getElementById("list").onchange = function() {
+  text.style.fontFamily = this.value;
+};
+
+document.getElementById("getstyle").onclick = function() {
+  document.getElementById("css-props").textContent =
+    `color: ${text.style.color};
+     font-size: ${text.style.fontSize};
+     font-style: ${text.style.fontStyle};
+     text-decoration: ${text.style.textDecoration};
+     font-weight: ${text.style.fontWeight};
+     font-family: ${text.style.fontFamily};`;
+};
+
+</script>
+
+</body>
+</html>
